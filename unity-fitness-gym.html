@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unity Fitness Gym</title>
+<meta name="claude:search" content="Installable mobile web app for a gym showing membership fees, opening timings and a WhatsApp join button, plus a private member list with joining dates, fee expiry and two-day renewal reminders. Bold navy and yellow look with large condensed headings. Works like a gym info app or fitness club landing page that can be added to the home screen.">
+<meta name="theme-color" content="#1B2A4A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unity Fitness">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F5F9;--ink:#1B2A4A;--sub:#55627A;--card:#FFFFFF;--line:#D9DEE8;--acc:#F5B700;--wa:#1FA855;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1729;--ink:#EEF1F7;--sub:#9AA6BD;--card:#18233B;--line:#2A3754;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1729;--ink:#EEF1F7;--sub:#9AA6BD;--card:#18233B;--line:#2A3754;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Hind,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 120px}
+header{background:#1B2A4A;color:#fff;padding:36px 20px 28px;border-bottom:8px solid var(--acc)}
+header .wrap{padding-bottom:0}
+h1{font:400 clamp(52px,16vw,84px)/.9 Anton,Impact,sans-serif;letter-spacing:.5px}
+header p{color:#C9D2E3;margin-top:12px}
+h2{font:400 32px/1.1 Anton,Impact,sans-serif;margin:36px 0 14px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.plan.best{border:2px solid var(--acc)}
+.plan b{display:block;font:400 30px/1.1 Anton,Impact,sans-serif}
+.plan span{color:var(--sub);font-size:15px}
+.note{color:var(--sub);font-size:15px;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+td:last-child{text-align:right;font-weight:600}
+.closed{color:#C8412E}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:center}
+.btn{flex:1;max-width:360px;border:0;border-radius:12px;padding:15px;font:700 17px Hind,sans-serif;cursor:pointer;text-align:center;text-decoration:none}
+.wa{background:var(--wa);color:#fff}
+.inst{background:var(--acc);color:#1B2A4A;flex:0 0 auto;padding:15px 18px}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#tip{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:20px}
+#adm input,#adm select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:16px Hind,sans-serif;margin-bottom:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.add{background:var(--ink);color:var(--bg);width:100%}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:center}
+.m div{flex:1}.m small{color:var(--sub);display:block}
+.m.due{border:2px solid var(--acc)}.m.over{border:2px solid #C8412E}
+.sm{border:0;border-radius:8px;padding:8px 10px;font:600 14px Hind,sans-serif;cursor:pointer;text-decoration:none}
+.rem{background:var(--wa);color:#fff}.del{background:transparent;color:var(--sub)}
+#dueBox{background:var(--acc);color:#1B2A4A;border-radius:12px;padding:12px 14px;font-weight:600;display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>UNITY<br>FITNESS<br>GYM</h1>
+<p>Strong body, strong mind. Join today.</p>
+</div></header>
+
+<main class="wrap">
+<h2>Fees</h2>
+<div class="plans">
+<div class="plan"><b>₹800</b><span>1 month</span></div>
+<div class="plan"><b>₹2,100</b><span>3 months</span></div>
+<div class="plan"><b>₹4,000</b><span>6 months</span></div>
+<div class="plan best"><b>₹7,000</b><span>1 year, best value</span></div>
+</div>
+<p class="note">One-time admission fee ₹500. Personal training charged separately.</p>
+
+<h2>Timings</h2>
+<table>
+<tr><td>Morning (Mon–Sat)</td><td>5:00 – 11:00 AM</td></tr>
+<tr><td>Women only (Mon–Sat)</td><td>11:00 AM – 3:00 PM</td></tr>
+<tr><td>Afternoon & evening (Mon–Sat)</td><td>3:00 – 10:00 PM</td></tr>
+<tr><td>Sunday</td><td class="closed">Closed</td></tr>
+</table>
+
+<div id="tip">To install, open your browser menu (⋮ or Share) and tap <b>“Add to Home Screen”</b>.</div>
+<section id="adm" hidden>
+<h2>Members</h2>
+<div id="dueBox"></div>
+<div style="margin-top:14px">
+<input id="nm" placeholder="Member name" autocomplete="off">
+<input id="ph" placeholder="WhatsApp number (10 digits)" inputmode="numeric">
+<div class="row2">
+<input id="jd" type="date" aria-label="Joining date">
+<select id="pl" aria-label="Plan"><option value="1">1 month</option><option value="3">3 months</option><option value="6">6 months</option><option value="12">1 year</option></select>
+</div>
+<button class="btn add" id="addBtn">Add member</button>
+</div>
+<p class="note" id="st">Loading members…</p>
+<div id="list"></div>
+</section>
+</main>
+
+<div class="bar">
+<a class="btn wa" id="wa" target="_blank" rel="noopener">Join on WhatsApp</a>
+<button class="btn inst" id="inst">Install</button>
+</div>
+
+<script>
+// Gym ka WhatsApp number yahan daalo (country code ke saath, bina + ke)
+const WHATSAPP = "918433057714";
+const msg = "Hello! I’d like to join Unity Fitness Gym. Please send me the fees and timing details.";
+document.getElementById("wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+// Installable: manifest + icon
+const icon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="36" fill="#1B2A4A"/><text x="96" y="128" font-family="Impact,sans-serif" font-size="96" fill="#F5B700" text-anchor="middle">UF</text></svg>');
+const manifest = {name:"Unity Fitness Gym",short_name:"Unity Fitness",start_url:location.href,display:"standalone",background_color:"#1B2A4A",theme_color:"#1B2A4A",icons:[{src:icon,sizes:"192x192 512x512",type:"image/svg+xml",purpose:"any"}]};
+const l = document.createElement("link"); l.rel = "manifest";
+l.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+document.head.appendChild(l);
+const ai = document.createElement("link"); ai.rel = "apple-touch-icon"; ai.href = icon; document.head.appendChild(ai);
+
+let deferred = null;
+const btn = document.getElementById("inst"), tip = document.getElementById("tip");
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; });
+btn.addEventListener("click", async () => {
+  if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; }
+  else { tip.style.display = "block"; tip.scrollIntoView({behavior:"smooth"}); }
+});
+if (matchMedia("(display-mode: standalone)").matches) btn.style.display = "none";
+
+// ---- Members (visible only to gym owner / editors) ----
+const $ = id => document.getElementById(id);
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const iso = d => d.toISOString().slice(0,10);
+const fmt = s => new Date(s+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const addMonths = (s,m) => { const d = new Date(s+"T00:00"); d.setMonth(d.getMonth()+ +m); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const daysLeft = s => Math.round((new Date(s+"T00:00") - today())/86400000);
+$("jd").value = iso(new Date(Date.now()-new Date().getTimezoneOffset()*60000));
+(async () => {
+  const db = await claude.use("db"); if (!db) return;
+  const user = await claude.use("user");
+  if (!user || !(await user.canEdit())) return;
+  $("adm").hidden = false;
+  const col = db.collection("members");
+  let members = [];
+  const t = setTimeout(() => { $("st").textContent = "Members are taking long to load. Check your connection."; }, 10000);
+  col.onSnapshot(snap => {
+    clearTimeout(t);
+    members = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a,b) => a.expiry.localeCompare(b.expiry));
+    render();
+  }, e => { clearTimeout(t); $("st").textContent = "Could not load members: " + e.message; });
+  function remindLink(m) {
+    const n = daysLeft(m.expiry);
+    const when = n < 0 ? "expired on " + fmt(m.expiry) : n === 0 ? "expires today" : "expires on " + fmt(m.expiry);
+    const text = "Hello " + m.name + ", your Unity Fitness Gym membership " + when + ". Please renew to keep training. Thank you!";
+    return "https://wa.me/91" + m.phone + "?text=" + encodeURIComponent(text);
+  }
+  function render() {
+    $("st").textContent = members.length ? members.length + " members" : "No members yet. Add your first member above.";
+    const due = members.filter(m => daysLeft(m.expiry) <= 2);
+    const box = $("dueBox");
+    box.style.display = due.length ? "block" : "none";
+    box.textContent = due.length ? "Reminder: " + due.length + " member" + (due.length > 1 ? "s’" : "’s") + " fees due within 2 days or already expired. Tap Remind to send a WhatsApp message." : "";
+    const list = $("list"); list.textContent = "";
+    members.forEach(m => {
+      const n = daysLeft(m.expiry);
+      const el = document.createElement("div");
+      el.className = "m" + (n < 0 ? " over" : n <= 2 ? " due" : "");
+      const info = document.createElement("div");
+      const b = document.createElement("b"); b.textContent = m.name;
+      const sm = document.createElement("small");
+      sm.textContent = "Joined " + fmt(m.join) + ", fees end " + fmt(m.expiry) + (n < 0 ? " (expired)" : n <= 2 ? " (" + n + " day" + (n === 1 ? "" : "s") + " left)" : "");
+      info.append(b, sm);
+      el.append(info);
+      if (n <= 2 && /^\d{10}$/.test(m.phone)) {
+        const a = document.createElement("a"); a.className = "sm rem"; a.textContent = "Remind";
+        a.href = remindLink(m); a.target = "_blank"; a.rel = "noopener"; el.append(a);
+      }
+      const del = document.createElement("button"); del.className = "sm del"; del.textContent = "Remove";
+      del.onclick = async () => {
+        if (del.dataset.c) { try { await col.doc(m.id).delete(); } catch (e) { $("st").textContent = "Could not remove: " + e.message; } }
+        else { del.dataset.c = 1; del.textContent = "Confirm?"; setTimeout(() => { del.dataset.c = ""; del.textContent = "Remove"; }, 3000); }
+      };
+      el.append(del);
+      list.append(el);
+    });
+  }
+  $("addBtn").onclick = async () => {
+    const name = $("nm").value.trim(), phone = $("ph").value.replace(/\D/g,"").slice(-10), join = $("jd").value, plan = $("pl").value;
+    if (!name || !join) { $("st").textContent = "Enter the member’s name and joining date."; return; }
+    if (phone && phone.length !== 10) { $("st").textContent = "Enter a 10-digit WhatsApp number."; return; }
+    $("addBtn").disabled = true;
+    try {
+      await col.add({ name, phone, join, plan: +plan, expiry: addMonths(join, plan) });
+      $("nm").value = ""; $("ph").value = "";
+    } catch (e) { $("st").textContent = "Could not add member: " + e.message; }
+    $("addBtn").disabled = false;
+  };
+})();
+</script>
+</body>
+</html>
